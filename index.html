@@ -231,7 +231,7 @@ function drawHub(){
        + '<path d="M' + h.x + " " + (h.y-12) + "L" + (h.x+12) + " " + (h.y+9) + "L" + (h.x-12) + " " + (h.y+9) + 'Z" fill="#8c4a2f"/>'
        + '<text x="' + (h.x-18) + '" y="' + (h.y+7) + '" font-size="24" fill="#8c4a2f" font-weight="600" text-anchor="end">' + h.i + " " + h.name + "</text>";
   }
-  const OFF = {"合肥市":[-22,-20,"end"], "南京市":[24,16,"start"], "徐州市":[24,8,"start"], "天津市":[-24,-6,"end"], "唐山市":[24,-6,"start"], "咸宁市":[24,10,"start"], "武汉市":[-24,-10,"end"], "开封市":[-24,4,"end"]};
+  const OFF = {"合肥市":[-26,-22,"end"], "南京市":[26,18,"start"], "徐州市":[26,10,"start"], "天津市":[-26,-6,"end"], "唐山市":[26,-6,"start"], "咸宁市":[26,14,"start"], "武汉市":[26,-16,"start"], "荆门市":[-26,4,"end"], "开封市":[-26,6,"end"], "许昌市":[-26,-8,"end"]};
   for (const h of HUB.hsr){
     const o = OFF[h.name] || [14,5,"start"];
     s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="30" fill="#1f4e79" opacity=".10"/>'
