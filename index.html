@@ -9,105 +9,105 @@
     --ming:#8c4a2f; --ming2:#d9b79e; --hsr:#1f4e79; --canal:#2e7d6b; --card:#fff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{font-size:16px}
+  html{font-size:18px}
   body{
     font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
-    background:var(--paper); color:var(--ink); line-height:1.75;
-    -webkit-font-smoothing:antialiased; font-size:16px;
+    background:var(--paper); color:var(--ink); line-height:1.8;
+    -webkit-font-smoothing:antialiased; font-size:18px;
   }
   .shell{max-width:1440px;margin:0 auto}
 
   header{
     display:flex; align-items:center; gap:20px;
-    padding:26px 52px 22px; border-bottom:1px solid var(--line); background:#fff;
+    padding:28px 52px 24px; border-bottom:1px solid var(--line); background:#fff;
   }
-  .brand{font-size:24px;font-weight:700;letter-spacing:2px}
-  .brand small{font-weight:400;font-size:13px;color:var(--sub);letter-spacing:1px;margin-left:12px}
+  .brand{font-size:27px;font-weight:700;letter-spacing:2px}
+  .brand small{font-weight:400;font-size:14.5px;color:var(--sub);letter-spacing:1px;margin-left:12px}
   nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap}
-  nav a{text-decoration:none;color:var(--sub);font-size:14px;padding:9px 15px;border-radius:16px;transition:.18s}
+  nav a{text-decoration:none;color:var(--sub);font-size:16px;padding:10px 16px;border-radius:16px;transition:.18s}
   nav a.on{background:var(--ink);color:#fff}
   nav a:hover{background:#f0ece5}
 
   .hero{padding:44px 52px 6px}
-  .kicker{font-size:13px;letter-spacing:3px;color:var(--ming);margin-bottom:12px}
-  .hero h1{font-size:40px;line-height:1.32;letter-spacing:1px;font-weight:700}
+  .kicker{font-size:14.5px;letter-spacing:3px;color:var(--ming);margin-bottom:12px}
+  .hero h1{font-size:46px;line-height:1.32;letter-spacing:1px;font-weight:700}
   .hero h1 em{font-style:normal;color:var(--ming)}
-  .hero .lead{margin-top:16px;color:#3c444c;font-size:16.5px;line-height:2;max-width:960px}
+  .hero .lead{margin-top:18px;color:#3c444c;font-size:19px;line-height:2.05;max-width:1020px}
 
   /* 开屏引导 */
   .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:26px 52px 6px}
   .guide .g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
-  .guide .no{font-size:13px;color:#a8afb7;letter-spacing:2px;margin-bottom:8px}
-  .guide h4{font-size:17px;margin-bottom:8px}
-  .guide p{font-size:14px;color:var(--sub);line-height:1.95}
-  .guide .to{margin-top:12px;font-size:13.5px;color:var(--ming);font-weight:600}
+  .guide .no{font-size:14px;color:#a8afb7;letter-spacing:2px;margin-bottom:8px}
+  .guide h4{font-size:20px;margin-bottom:10px}
+  .guide p{font-size:16px;color:var(--sub);line-height:2}
+  .guide .to{margin-top:14px;font-size:15px;color:var(--ming);font-weight:600}
 
-  .wrap{display:grid;grid-template-columns:1fr 384px;gap:26px;padding:22px 52px 8px;align-items:start}
+  .wrap{display:grid;grid-template-columns:1fr 410px;gap:28px;padding:24px 52px 8px;align-items:start}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
   .mapcard{position:relative;overflow:hidden}
   .maptool{position:absolute;left:18px;top:18px;display:flex;gap:8px;z-index:5}
-  .chip{font-size:13px;padding:8px 14px;border-radius:15px;background:#fff;border:1px solid var(--line);color:var(--sub)}
+  .chip{font-size:14.5px;padding:9px 15px;border-radius:15px;background:#fff;border:1px solid var(--line);color:var(--sub)}
   .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   svg{display:block;width:100%;height:auto}
   .legend{position:absolute;left:18px;bottom:16px;background:rgba(255,255,255,.95);border:1px solid var(--line);
-    border-radius:10px;padding:10px 14px;font-size:13px;color:var(--sub);display:flex;gap:18px;flex-wrap:wrap}
+    border-radius:10px;padding:11px 15px;font-size:14.5px;color:var(--sub);display:flex;gap:18px;flex-wrap:wrap}
 
   .side{display:flex;flex-direction:column;gap:16px}
   .kpi{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
   .kpi div{background:#fff;padding:18px 20px}
-  .kpi b{display:block;font-size:31px;font-weight:700;line-height:1.15}
-  .kpi span{font-size:13px;color:var(--sub);display:block;margin-top:2px}
+  .kpi b{display:block;font-size:37px;font-weight:700;line-height:1.15}
+  .kpi span{font-size:15px;color:var(--sub);display:block;margin-top:2px}
   .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-  .panel h3{font-size:16px;font-weight:700;margin-bottom:2px}
-  .panel .hint{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.9}
+  .panel h3{font-size:18px;font-weight:700;margin-bottom:2px}
+  .panel .hint{font-size:15px;color:var(--sub);margin-bottom:15px;line-height:1.95}
   .rank{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed #eee}
   .rank:last-child{border-bottom:0}
-  .rank i{font-style:normal;width:18px;font-size:13px;color:var(--sub)}
-  .rank b{font-size:15px;font-weight:600;flex:1}
-  .rank span{font-size:13px;color:var(--sub)}
+  .rank i{font-style:normal;width:20px;font-size:14px;color:var(--sub)}
+  .rank b{font-size:17px;font-weight:600;flex:1}
+  .rank span{font-size:14.5px;color:var(--sub)}
   .bar{height:5px;border-radius:3px;background:#eee;width:64px;overflow:hidden}
   .bar u{display:block;height:100%}
 
   /* 概览专用 */
   .ov{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 52px 4px}
   .ov .big{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-  .ov .big b{font-size:34px;display:block;line-height:1.1}
-  .ov .big span{font-size:13px;color:var(--sub)}
-  .ov .big u{display:block;margin-top:10px;font-size:12.5px;color:#8d949c;text-decoration:none;line-height:1.8}
+  .ov .big b{font-size:40px;display:block;line-height:1.1}
+  .ov .big span{font-size:15px;color:var(--sub)}
+  .ov .big u{display:block;margin-top:11px;font-size:14px;color:#8d949c;text-decoration:none;line-height:1.8}
 
   .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:10px 52px 8px}
   .three .card{padding:22px 24px}
-  .three h4{font-size:17px;margin-bottom:10px}
-  .three p{font-size:14px;color:var(--sub);line-height:1.95}
-  .three .meta{margin-top:12px;font-size:12.5px;color:#9aa1a9}
+  .three h4{font-size:20px;margin-bottom:11px}
+  .three p{font-size:16px;color:var(--sub);line-height:2}
+  .three .meta{margin-top:13px;font-size:14px;color:#9aa1a9}
 
   .secthead{padding:26px 52px 2px}
-  .secthead h3{font-size:21px}
-  .secthead p{font-size:14px;color:var(--sub);margin-top:6px}
+  .secthead h3{font-size:24px}
+  .secthead p{font-size:16px;color:var(--sub);margin-top:8px}
 
   /* 表格与图表 */
   .tbl{padding:22px 26px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
   th,td{text-align:left;padding:10px 10px;border-bottom:1px solid #eee}
-  th{color:var(--sub);font-weight:600;font-size:13px}
+  th{color:var(--sub);font-weight:600;font-size:14.5px}
   td.num{text-align:right;font-variant-numeric:tabular-nums}
   .qa{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 0 6px}
   .qa div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .qa b{font-size:14px;display:block;margin-bottom:5px}
-  .qa span{font-size:13px;color:var(--sub);line-height:1.9}
+  .qa b{font-size:16px;display:block;margin-bottom:5px}
+  .qa span{font-size:15px;color:var(--sub);line-height:1.95}
 
   /* 可达性条形图 */
-  .acc{display:grid;grid-template-columns:1fr 340px;gap:26px;padding:16px 52px 36px;align-items:start}
+  .acc{display:grid;grid-template-columns:1fr 372px;gap:26px;padding:16px 52px 36px;align-items:start}
   .chart{padding:26px 28px}
-  .chart h3{font-size:17px;margin-bottom:4px}
-  .chart .hint{font-size:13px;color:var(--sub);margin-bottom:18px}
-  .row{display:grid;grid-template-columns:118px 1fr 140px;align-items:center;gap:14px;margin-bottom:9px}
-  .row .nm{font-size:14px;color:#3c444c;text-align:right}
-  .row .track{height:15px;background:#f2efe9;border-radius:8px;overflow:hidden}
+  .chart h3{font-size:20px;margin-bottom:4px}
+  .chart .hint{font-size:15px;color:var(--sub);margin-bottom:20px}
+  .row{display:grid;grid-template-columns:130px 1fr 150px;align-items:center;gap:14px;margin-bottom:9px}
+  .row .nm{font-size:16px;color:#3c444c;text-align:right}
+  .row .track{height:16px;background:#f2efe9;border-radius:8px;overflow:hidden}
   .row .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#c9a78f,#8c4a2f)}
-  .row .val{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row .val{font-size:14.5px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  footer{border-top:1px solid var(--line);padding:22px 52px 34px;color:var(--sub);font-size:12.5px;line-height:2;background:#fff}
+  footer{border-top:1px solid var(--line);padding:24px 52px 36px;color:var(--sub);font-size:14px;line-height:2;background:#fff}
   .cite{font-style:italic;color:#7a838d;margin-top:6px}
   .note{margin-top:6px;color:#98a0aa}
 
@@ -229,14 +229,14 @@ function drawHub(){
   for (const h of HUB.ming){
     s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="30" fill="#8c4a2f" opacity=".10"/>'
        + '<path d="M' + h.x + " " + (h.y-12) + "L" + (h.x+12) + " " + (h.y+9) + "L" + (h.x-12) + " " + (h.y+9) + 'Z" fill="#8c4a2f"/>'
-       + '<text x="' + (h.x-18) + '" y="' + (h.y+7) + '" font-size="20" fill="#8c4a2f" font-weight="600" text-anchor="end">' + h.i + " " + h.name + "</text>";
+       + '<text x="' + (h.x-18) + '" y="' + (h.y+7) + '" font-size="24" fill="#8c4a2f" font-weight="600" text-anchor="end">' + h.i + " " + h.name + "</text>";
   }
   const OFF = {"合肥市":[-20,-18,"end"], "南京市":[22,14,"start"], "徐州市":[22,6,"start"]};
   for (const h of HUB.hsr){
     const o = OFF[h.name] || [14,5,"start"];
     s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="30" fill="#1f4e79" opacity=".10"/>'
        + '<circle cx="' + h.x + '" cy="' + h.y + '" r="10" fill="#1f4e79"/>'
-       + '<text x="' + (h.x+o[0]) + '" y="' + (h.y+o[1]) + '" font-size="20" fill="#1f4e79" font-weight="600" text-anchor="' + o[2] + '">'
+       + '<text x="' + (h.x+o[0]) + '" y="' + (h.y+o[1]) + '" font-size="24" fill="#1f4e79" font-weight="600" text-anchor="' + o[2] + '">'
        + h.i + " " + h.name + "</text>";
   }
   return s;
@@ -307,6 +307,7 @@ if (view === "overview"){
     + '<div class="meta">CHGIS · 2016 年快照</div></div>'
     + '</div>';
   $("map").innerHTML = drawOverlay();
+  $("map").setAttribute("viewBox", "8 78 1164 742");
 } else if (view === "ming"){
   $("main").innerHTML = '<div class="wrap">'
     + mapShell('<span><i class="dot" style="background:#8c4a2f"></i>主要驿路 341 段</span>'
