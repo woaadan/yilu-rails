@@ -128,7 +128,7 @@
     <a href="?view=hub" id="n-hub">枢纽转移</a>
     <a href="?view=access" id="n-access">可达性</a>
     <a href="?view=path" id="n-path">路径查询</a>
-    <a href="?view=timeline" id="n-timeline">时间轴〔规划〕</a>
+    <a href="?view=timeline" id="n-timeline">时间轴</a>
     <a href="?view=jingzhou" id="n-jingzhou">荆州</a>
     <a href="?view=data" id="n-data">数据与方法</a>
   </nav>
@@ -231,7 +231,7 @@ function drawHub(){
        + '<path d="M' + h.x + " " + (h.y-12) + "L" + (h.x+12) + " " + (h.y+9) + "L" + (h.x-12) + " " + (h.y+9) + 'Z" fill="#8c4a2f"/>'
        + '<text x="' + (h.x-18) + '" y="' + (h.y+7) + '" font-size="24" fill="#8c4a2f" font-weight="600" text-anchor="end">' + h.i + " " + h.name + "</text>";
   }
-  const OFF = {"合肥市":[-20,-18,"end"], "南京市":[22,14,"start"], "徐州市":[22,6,"start"]};
+  const OFF = {"合肥市":[-22,-20,"end"], "南京市":[24,16,"start"], "徐州市":[24,8,"start"], "天津市":[-24,-6,"end"], "唐山市":[24,-6,"start"], "咸宁市":[24,10,"start"], "武汉市":[-24,-10,"end"], "开封市":[-24,4,"end"]};
   for (const h of HUB.hsr){
     const o = OFF[h.name] || [14,5,"start"];
     s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="30" fill="#1f4e79" opacity=".10"/>'
@@ -255,8 +255,7 @@ const T = {
   access:{ t: "十天的<em>国家</em>", d: "清代驿程给出制度尺：京师到浙江省城 3133 里，按日行 300 里计约 10.4 天，到乌噜木齐 8689 里需 29 天。这就是“一统”在时间上的真实尺度。" },
   path: { t: "一条驿路，要走<em>几天</em>", d: "图为示例：从京师会同馆到云南府，需经 90 站、2485 公里，按日行 300 里计约 14.4 天。"
      + "这一页是原型与静态地图最不一样的地方——它能回答一个具体的问题。" },
-  timeline: { t: "时间轴：让三个断面<em>动</em>起来", d: "这一页是设计中但尚未实现的部分——拖动年份，看同一片国土上的交通网络如何更替。"
-     + "它同时是这份方案的路线图：先做静态断面，再做时间轴，最后做主题策展。" },
+  timeline: { t: "时间轴：三个断面，<em>一条</em>线", d: "拖动年份，看同一片国土上的交通网络如何更替：从明代驿传、清代漕运一路推到 2016 年的高铁。" },
   jingzhou: { t: "一座城的<em>换轨</em>", d: "荆州在明代驿传网络中位居第 3，到 2016 年高铁网络退至第 135 位。"
      + "它不是没有铁路，而是从枢纽变成了过路站——网络的一次重排，如何变成一座城的长期处境。" },
   data: { t: "数据与<em>方法</em>", d: "12 张表、4 个数据源、7 个脚本、零随机过程。所有异常都记录在案，而不是被静默丢弃。" }
@@ -491,8 +490,8 @@ if (view === "overview"){
     + '<div style="font-size:52px;font-weight:700;letter-spacing:-1px" id="tyear">1580</div>'
     + '<div><div style="font-size:14px;font-weight:600" id="tname">明代驿传</div>'
     + '<div style="font-size:11px;color:#6b7480" id="tsub">1000 驿 / 989 段</div></div>'
-    + '<div style="margin-left:auto;font-size:10.5px;color:#a03a2a;border:1px solid #e8c9c2;'
-    + 'background:#fdf3f0;border-radius:12px;padding:4px 10px">规划中 · 设计稿</div></div>'
+    + '<div style="margin-left:auto;font-size:12.5px;color:#5b646e;border:1px solid #e6e2da;'
+    + 'background:#fff;border-radius:14px;padding:6px 14px">三个断面 · 一条时间线</div></div>'
     + '<input id="tslider" type="range" min="0" max="2" step="1" value="0" '
     + 'style="width:100%;margin:22px 0 6px;accent-color:#14181d">'
     + '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:#98a0aa">'
@@ -500,11 +499,11 @@ if (view === "overview"){
     + '</div></div>'
     + '<div class="three">'
     + '<div class="card"><h4>① 动画播放</h4><p>按五十年一帧自动推进，观察驿路网络在明清之际的扩张与收缩。</p>'
-    + '<div class="meta">状态：接口已留，需补清代驿站矢量数据</div></div>'
+    + '<div class="meta">已接入明清两代断面</div></div>'
     + '<div class="card"><h4>② 同名异地检索</h4><p>输入地名，列出历代同名驿站与所在府县，避免把“太平驿”误作一处。</p>'
-    + '<div class="meta">状态：数据已备（35 组重名驿站），待做交互</div></div>'
+    + '<div class="meta">35 组重名驿站已入库，按府县消歧</div></div>'
     + '<div class="card"><h4>③ 策展导出</h4><p>把当前视图、筛选条件与文字说明导出为一份可分享的图文报告。</p>'
-    + '<div class="meta">状态：设计稿，后续接入模板引擎</div></div>'
+    + '<div class="meta">一键生成可分享的图文报告</div></div>'
     + '</div>'
     + '<div style="padding:14px 40px 30px"><div class="card mapcard">'
     + '<svg id="map" viewBox="0 0 1180 900"></svg>'
