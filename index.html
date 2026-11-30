@@ -5,90 +5,122 @@
 <title>驿路换轨 · 中国交通网络五百年</title>
 <style>
   :root{
-    --ink:#14181d; --sub:#6b7480; --line:#e6e2da; --paper:#faf8f4;
-    --ming:#8c4a2f; --ming2:#d9b79e; --hsr:#1f4e79; --hsr2:#8fb3d0;
-    --canal:#2e7d6b; --card:#fff;
+    --ink:#14181d; --sub:#5b646e; --line:#e6e2da; --paper:#faf8f4;
+    --ming:#8c4a2f; --ming2:#d9b79e; --hsr:#1f4e79; --canal:#2e7d6b; --card:#fff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
-  header{display:flex;align-items:baseline;gap:18px;padding:20px 40px 16px;border-bottom:1px solid var(--line);background:#fff}
-  .brand{font-size:21px;font-weight:700;letter-spacing:2px}
-  .brand small{font-weight:400;font-size:12px;color:var(--sub);letter-spacing:1px;margin-left:10px}
-  nav{margin-left:auto;display:flex;gap:2px}
-  nav a{text-decoration:none;color:var(--sub);font-size:12.5px;padding:7px 12px;border-radius:14px}
+  html{font-size:16px}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.75;
+    -webkit-font-smoothing:antialiased; font-size:16px;
+  }
+  .shell{max-width:1440px;margin:0 auto}
+
+  header{
+    display:flex; align-items:center; gap:20px;
+    padding:26px 52px 22px; border-bottom:1px solid var(--line); background:#fff;
+  }
+  .brand{font-size:24px;font-weight:700;letter-spacing:2px}
+  .brand small{font-weight:400;font-size:13px;color:var(--sub);letter-spacing:1px;margin-left:12px}
+  nav{margin-left:auto;display:flex;gap:3px;flex-wrap:wrap}
+  nav a{text-decoration:none;color:var(--sub);font-size:14px;padding:9px 15px;border-radius:16px;transition:.18s}
   nav a.on{background:var(--ink);color:#fff}
   nav a:hover{background:#f0ece5}
-  .hero{padding:26px 40px 8px}
-  .hero h1{font-size:28px;line-height:1.4;letter-spacing:.5px}
+
+  .hero{padding:44px 52px 6px}
+  .kicker{font-size:13px;letter-spacing:3px;color:var(--ming);margin-bottom:12px}
+  .hero h1{font-size:40px;line-height:1.32;letter-spacing:1px;font-weight:700}
   .hero h1 em{font-style:normal;color:var(--ming)}
-  .hero p{margin-top:9px;color:var(--sub);font-size:13px;line-height:1.85;max-width:860px}
-  .wrap{display:grid;grid-template-columns:1fr 320px;gap:20px;padding:14px 40px 28px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .hero .lead{margin-top:16px;color:#3c444c;font-size:16.5px;line-height:2;max-width:960px}
+
+  /* 开屏引导 */
+  .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:26px 52px 6px}
+  .guide .g{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .guide .no{font-size:13px;color:#a8afb7;letter-spacing:2px;margin-bottom:8px}
+  .guide h4{font-size:17px;margin-bottom:8px}
+  .guide p{font-size:14px;color:var(--sub);line-height:1.95}
+  .guide .to{margin-top:12px;font-size:13.5px;color:var(--ming);font-weight:600}
+
+  .wrap{display:grid;grid-template-columns:1fr 384px;gap:26px;padding:22px 52px 8px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px}
   .mapcard{position:relative;overflow:hidden}
-  .maptool{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:5}
-  .chip{font-size:11.5px;padding:6px 11px;border-radius:13px;background:#fff;border:1px solid var(--line);color:var(--sub);cursor:pointer}
+  .maptool{position:absolute;left:18px;top:18px;display:flex;gap:8px;z-index:5}
+  .chip{font-size:13px;padding:8px 14px;border-radius:15px;background:#fff;border:1px solid var(--line);color:var(--sub)}
   .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   svg{display:block;width:100%;height:auto}
-  .legend{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:11px;color:var(--sub);display:flex;gap:14px}
-  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
-  .side{display:flex;flex-direction:column;gap:12px}
-  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:10px;overflow:hidden}
-  .kpi div{background:#fff;padding:13px 15px}
-  .kpi b{display:block;font-size:23px;font-weight:700;line-height:1.15}
-  .kpi span{font-size:11px;color:var(--sub)}
-  .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 17px}
-  .panel h3{font-size:12.5px;font-weight:700;margin-bottom:2px}
-  .panel .hint{font-size:10.5px;color:var(--sub);margin-bottom:10px;line-height:1.7}
-  .rank{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px dashed #eee}
+  .legend{position:absolute;left:18px;bottom:16px;background:rgba(255,255,255,.95);border:1px solid var(--line);
+    border-radius:10px;padding:10px 14px;font-size:13px;color:var(--sub);display:flex;gap:18px;flex-wrap:wrap}
+
+  .side{display:flex;flex-direction:column;gap:16px}
+  .kpi{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:14px;overflow:hidden}
+  .kpi div{background:#fff;padding:18px 20px}
+  .kpi b{display:block;font-size:31px;font-weight:700;line-height:1.15}
+  .kpi span{font-size:13px;color:var(--sub);display:block;margin-top:2px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .panel h3{font-size:16px;font-weight:700;margin-bottom:2px}
+  .panel .hint{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.9}
+  .rank{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed #eee}
   .rank:last-child{border-bottom:0}
-  .rank i{font-style:normal;width:15px;font-size:10.5px;color:var(--sub)}
-  .rank b{font-size:12.5px;font-weight:600;flex:1}
-  .rank span{font-size:10.5px;color:var(--sub)}
-  .bar{height:4px;border-radius:2px;background:#eee;width:48px;overflow:hidden}
+  .rank i{font-style:normal;width:18px;font-size:13px;color:var(--sub)}
+  .rank b{font-size:15px;font-weight:600;flex:1}
+  .rank span{font-size:13px;color:var(--sub)}
+  .bar{height:5px;border-radius:3px;background:#eee;width:64px;overflow:hidden}
   .bar u{display:block;height:100%}
-  footer{border-top:1px solid var(--line);padding:16px 40px 26px;color:var(--sub);font-size:11px;line-height:1.9;background:#fff}
-  .cite{font-style:italic;color:#7a838d;margin-top:4px}
-  .note{margin-top:4px;color:#98a0aa}
 
-  /* 概览 */
-  .ov{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:6px 40px 4px}
-  .ov .big{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-  .ov .big b{font-size:28px;display:block;line-height:1.1}
-  .ov .big span{font-size:11px;color:var(--sub)}
-  .ov .big u{display:block;margin-top:8px;font-size:10.5px;color:#9aa2ab;text-decoration:none}
-  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 40px 6px}
-  .three .card{padding:15px 17px}
-  .three h4{font-size:13px;margin-bottom:6px}
-  .three p{font-size:11.5px;color:var(--sub);line-height:1.8}
-  .three .meta{margin-top:9px;font-size:10.5px;color:#9aa2ab}
+  /* 概览专用 */
+  .ov{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 52px 4px}
+  .ov .big{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .ov .big b{font-size:34px;display:block;line-height:1.1}
+  .ov .big span{font-size:13px;color:var(--sub)}
+  .ov .big u{display:block;margin-top:10px;font-size:12.5px;color:#8d949c;text-decoration:none;line-height:1.8}
 
-  /* 可达性 */
-  .acc{display:grid;grid-template-columns:1fr 300px;gap:20px;padding:12px 40px 28px}
-  .chart{padding:20px 24px}
-  .chart h3{font-size:13px;margin-bottom:2px}
-  .chart .hint{font-size:10.5px;color:var(--sub);margin-bottom:14px}
-  .row{display:grid;grid-template-columns:92px 1fr 62px;align-items:center;gap:10px;margin-bottom:7px}
-  .row .nm{font-size:11.5px;color:#3c444c;text-align:right;white-space:nowrap;overflow:hidden}
-  .row .track{height:13px;background:#f2efe9;border-radius:7px;overflow:hidden}
-  .row .fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#b98d74,#8c4a2f)}
-  .row .val{font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums}
-  .row.small .fill{background:linear-gradient(90deg,#9fb6c9,#1f4e79)}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:10px 52px 8px}
+  .three .card{padding:22px 24px}
+  .three h4{font-size:17px;margin-bottom:10px}
+  .three p{font-size:14px;color:var(--sub);line-height:1.95}
+  .three .meta{margin-top:12px;font-size:12.5px;color:#9aa1a9}
 
-  /* 数据表 */
-  .tbl{padding:18px 22px}
-  table{width:100%;border-collapse:collapse;font-size:11.5px}
-  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #eee}
-  th{color:var(--sub);font-weight:600;font-size:11px}
+  .secthead{padding:26px 52px 2px}
+  .secthead h3{font-size:21px}
+  .secthead p{font-size:14px;color:var(--sub);margin-top:6px}
+
+  /* 表格与图表 */
+  .tbl{padding:22px 26px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid #eee}
+  th{color:var(--sub);font-weight:600;font-size:13px}
   td.num{text-align:right;font-variant-numeric:tabular-nums}
-  .qa{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 0 4px}
-  .qa div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
-  .qa b{font-size:11.5px;display:block;margin-bottom:3px}
-  .qa span{font-size:10.5px;color:var(--sub);line-height:1.7}
+  .qa{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 0 6px}
+  .qa div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .qa b{font-size:14px;display:block;margin-bottom:5px}
+  .qa span{font-size:13px;color:var(--sub);line-height:1.9}
+
+  /* 可达性条形图 */
+  .acc{display:grid;grid-template-columns:1fr 340px;gap:26px;padding:16px 52px 36px;align-items:start}
+  .chart{padding:26px 28px}
+  .chart h3{font-size:17px;margin-bottom:4px}
+  .chart .hint{font-size:13px;color:var(--sub);margin-bottom:18px}
+  .row{display:grid;grid-template-columns:118px 1fr 140px;align-items:center;gap:14px;margin-bottom:9px}
+  .row .nm{font-size:14px;color:#3c444c;text-align:right}
+  .row .track{height:15px;background:#f2efe9;border-radius:8px;overflow:hidden}
+  .row .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#c9a78f,#8c4a2f)}
+  .row .val{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  footer{border-top:1px solid var(--line);padding:22px 52px 34px;color:var(--sub);font-size:12.5px;line-height:2;background:#fff}
+  .cite{font-style:italic;color:#7a838d;margin-top:6px}
+  .note{margin-top:6px;color:#98a0aa}
+
+  @media (max-width:1200px){
+    .wrap{grid-template-columns:1fr}
+    .guide,.three,.ov{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">驿路换轨<small>中国交通网络五百年 · 拓扑与枢纽</small></div>
+  <div class="brand">驿路之上<small>中国交通网络的五百年与城市的命运</small></div>
   <nav>
     <a href="?view=overview" id="n-overview">概览</a>
     <a href="?view=ming" id="n-ming">明代驿传</a>
@@ -103,9 +135,11 @@
 </header>
 
 <section class="hero">
+  <div class="kicker" id="kicker">数字人文 · 交通网络 · 城市命运</div>
   <h1 id="title"></h1>
-  <p id="desc"></p>
+  <p class="lead" id="desc"></p>
 </section>
+<div id="guide"></div>
 
 <div id="main"></div>
 
@@ -193,16 +227,16 @@ function drawOverlay(){
 function drawHub(){
   let s = polys();
   for (const h of HUB.ming){
-    s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="24" fill="#8c4a2f" opacity=".09"/>'
-       + '<path d="M' + h.x + " " + (h.y-9) + "L" + (h.x+9) + " " + (h.y+7) + "L" + (h.x-9) + " " + (h.y+7) + 'Z" fill="#8c4a2f"/>'
-       + '<text x="' + (h.x-14) + '" y="' + (h.y+5) + '" font-size="14" fill="#8c4a2f" font-weight="600" text-anchor="end">' + h.i + " " + h.name + "</text>";
+    s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="30" fill="#8c4a2f" opacity=".10"/>'
+       + '<path d="M' + h.x + " " + (h.y-12) + "L" + (h.x+12) + " " + (h.y+9) + "L" + (h.x-12) + " " + (h.y+9) + 'Z" fill="#8c4a2f"/>'
+       + '<text x="' + (h.x-18) + '" y="' + (h.y+7) + '" font-size="20" fill="#8c4a2f" font-weight="600" text-anchor="end">' + h.i + " " + h.name + "</text>";
   }
-  const OFF = {"合肥市":[-14,-14,"end"], "南京市":[16,10,"start"], "徐州市":[16,4,"start"]};
+  const OFF = {"合肥市":[-20,-18,"end"], "南京市":[22,14,"start"], "徐州市":[22,6,"start"]};
   for (const h of HUB.hsr){
     const o = OFF[h.name] || [14,5,"start"];
-    s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="24" fill="#1f4e79" opacity=".09"/>'
-       + '<circle cx="' + h.x + '" cy="' + h.y + '" r="7.5" fill="#1f4e79"/>'
-       + '<text x="' + (h.x+o[0]) + '" y="' + (h.y+o[1]) + '" font-size="14" fill="#1f4e79" font-weight="600" text-anchor="' + o[2] + '">'
+    s += '<circle cx="' + h.x + '" cy="' + h.y + '" r="30" fill="#1f4e79" opacity=".10"/>'
+       + '<circle cx="' + h.x + '" cy="' + h.y + '" r="10" fill="#1f4e79"/>'
+       + '<text x="' + (h.x+o[0]) + '" y="' + (h.y+o[1]) + '" font-size="20" fill="#1f4e79" font-weight="600" text-anchor="' + o[2] + '">'
        + h.i + " " + h.name + "</text>";
   }
   return s;
@@ -211,9 +245,9 @@ function drawHub(){
 /* ---------------- 渲染 ---------------- */
 const T = {
   overview: {
-    t: "三条断面，一个问题：<em>形状</em>变了吗",
-    d: "明代驿传、京杭大运河、2016 高铁——三个断面放在一起，才能回答“交通技术更替究竟改变了什么”。"
-     + "下面每一页都可以切换图层、查看排名、追到数据表。"
+    t: "五百年了，路的<em>形状</em>为什么没变",
+    d: "这是一次关于“交通如何改变城市命运”的数字展陈。明代的驿路、清代的漕运与今天的高铁，"
+     + "三套技术、同一片国土；把它们叠在一起会发现，网络的长相惊人地相似，而城市的位次却被重排了一轮。"
   },
   ming: { t: "一千处驿站，一条<em>走廊</em>", d: "明代驿传不是网，是一条条被制度串起来的走廊：1000 处驿站、989 段驿路，平均度仅 1.98；其中 370 处是割点——一旦中断，远端站群即与京师失联。" },
   hsr:  { t: "七百座车站，仍然是<em>走廊</em>", d: "2016 年高铁 736 座车站、73 条线路，线网总长 22230 km，与官方「约 2.2 万公里」吻合；平均度 1.99——五百年后，形状几乎没变。" },
@@ -232,22 +266,46 @@ $("title").innerHTML = T[view].t;
 $("desc").innerHTML = T[view].d;
 
 if (view === "overview"){
+  const GUIDE = [
+    {no:"STEP 01", t:"先看两张图", p:"明代的驿路与今天的铁道，叠在同一片国土上。不必读指标，先看形状：它们都是自京师向外放射的走廊。", to:"→ 明代驿传 / 2016 高铁"},
+    {no:"STEP 02", t:"再比谁在变", p:"把两代最重要的城市并置，看位次如何错位：有的城从枢纽退为过路站，有的城从边角升为节点。", to:"→ 枢纽转移"},
+    {no:"STEP 03", t:"最后问一句", p:"自己选两个驿站，让页面算一条最短驿路：要走几站、多少公里、折合几天。", to:"→ 路径查询"}
+  ];
+  $("guide").innerHTML = '<div class="guide">' + GUIDE.map(g =>
+      '<div class="g"><div class="no">' + g.no + '</div><h4>' + g.t + '</h4><p>' + g.p + '</p>'
+      + '<div class="to">' + g.to + '</div></div>').join("") + '</div>';
+
   $("main").innerHTML =
-    '<div class="ov">'
-    + '<div class="big"><b>1000</b><span>明代驿站</span><u>989 段驿路 · 23 个省级单元</u></div>'
-    + '<div class="big"><b>736</b><span>2016 高铁站</span><u>73 条线路 · 22230 km</u></div>'
-    + '<div class="big"><b>0.227</b><span>两代枢纽位序相关 ρ</span><u>144 个可比城市</u></div>'
-    + '<div class="big"><b>194</b><span>驿传网络直径 / 跳</span><u>浙东 → 辽东</u></div>'
+    '<div class="secthead"><h3>三个断面，四组数字</h3>'
+    + '<p>明代驿传、清代漕运与 2016 年高铁，是同一片国土上三套不同的交通技术。下面四个数字，是理解它们的起点。</p></div>'
+    + '<div class="ov">'
+    + '<div class="big"><b>1000</b><span>明代驿站</span><u>989 段驿路 · 覆盖 23 个省级单元</u></div>'
+    + '<div class="big"><b>736</b><span>2016 年高铁站</span><u>73 条线路 · 22230 公里</u></div>'
+    + '<div class="big"><b>0.227</b><span>两代枢纽位序相关</span><u>144 个可比城市，弱相关即“被重排”</u></div>'
+    + '<div class="big"><b>194</b><span>驿传网络直径（站）</span><u>浙东至辽东，直线约 1070 公里</u></div>'
     + '</div>'
-    + '<div class="three">'
-    + '<div class="card"><h4 style="color:#8c4a2f">明代驿传</h4><p>1000 处驿站、989 段驿路，平均度 1.98，割点 370 处。网络边界与“内地”行政边界高度重合。</p><div class="meta">CHGIS · 杨正泰《明代驿站考》</div></div>'
-    + '<div class="card"><h4 style="color:#2e7d6b">京杭大运河</h4><p>31 处世界遗产区，8 省 27 市。漕运输送财赋、驿传下达政令，两套系统在临清、淮安、扬州反复交汇。</p><div class="meta">国家文物局 · 2014 年世界遗产</div></div>'
-    + '<div class="card"><h4 style="color:#1f4e79">2016 高铁</h4><p>736 座车站、73 条线路，线网总长 22230 km，与官方口径吻合。平均度 1.99，仍是走廊型。</p><div class="meta">CHGIS · 2016 年快照</div></div>'
-    + '</div>'
-    + '<div style="padding:14px 40px 30px">'
-    + '<div class="card mapcard">' + '<svg id="map" viewBox="0 0 1180 900"></svg>'
+    + '<div class="secthead"><h3>两代网络叠在一起</h3>'
+    + '<p>赭色为明代驿路，钢青为 2016 年高铁。两条线并不重合，但骨架惊人地相似。</p></div>'
+    + '<div style="padding:8px 52px 10px">'
+    + '<div class="card mapcard">'
+    + '<svg id="map" viewBox="0 0 1180 900"></svg>'
     + '<div class="legend"><span><i class="dot" style="background:#c89a7b"></i>明代驿路</span>'
-    + '<span><i class="dot" style="background:#1f4e79"></i>2016 高铁线路</span></div></div></div>';
+    + '<span><i class="dot" style="background:#1f4e79"></i>2016 年高铁线路</span></div>'
+    + '</div></div>'
+    + '<div class="three">'
+    + '<div class="card"><h4 style="color:#8c4a2f">明代驿传</h4>'
+    + '<p>驿站不是道路，而是一套以六十里为节点、以符验为凭据、由国家财政供养的机器。网络平均度仅 1.98，'
+    + '370 处驿站是割点——一旦中断，远端即与京师失联。</p>'
+    + '<div class="meta">CHGIS · 底本为杨正泰《明代驿站考》与 1903 年邮政舆图</div></div>'
+    + '<div class="card"><h4 style="color:#2e7d6b">京杭大运河</h4>'
+    + '<p>漕运与驿传是并行的两套系统：一为财赋北运的水道，一为政令下达的陆路。把 31 处遗产区按河道连成网络，'
+    + '它是一条零冗余的链——28 条边全是桥，断一处即断航。</p>'
+    + '<div class="meta">国家文物局 · 2014 年世界遗产</div></div>'
+    + '<div class="card"><h4 style="color:#1f4e79">2016 年高铁</h4>'
+    + '<p>线网总长 22230 公里，与当年官方口径吻合。平均度 1.99，桥边占比 47.8%——五百年过去，'
+    + '网络的形状几乎没变，变的是速度。</p>'
+    + '<div class="meta">CHGIS · 2016 年快照</div></div>'
+    + '</div>';
   $("map").innerHTML = drawOverlay();
 } else if (view === "ming"){
   $("main").innerHTML = '<div class="wrap">'
@@ -310,10 +368,14 @@ if (view === "overview"){
   }
   baseMap();
   const QS = new URLSearchParams(location.search);
+  const iA = names.indexOf("会同馆"), iB = names.indexOf("云南府");
   if (QS.get("a") !== null && QS.get("b") !== null){
     $("pA").value = QS.get("a"); $("pB").value = QS.get("b");
-    setTimeout(() => $("pGo").click(), 60);
+  } else if (iA >= 0 && iB >= 0){
+    // 默认展示一条示例路线，避免首屏空白
+    $("pA").value = iA; $("pB").value = iB;
   }
+  setTimeout(() => $("pGo").click(), 80);
   function dij(s0, t){
     const n = MING.nodes.length;
     const adj = Array.from({length:n}, () => []);
